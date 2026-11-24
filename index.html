@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2b4acb">
+<title>Stuck? 4 steps to keep going</title>
+<meta name="description" content="A 10-minute phone lesson for learners who get stuck and don't ask for help. Sample lesson by Ahmad Umar.">
+<meta property="og:title" content="Stuck? 4 steps to keep going">
+<meta property="og:description" content="A 10-minute phone lesson for learners who get stuck and don't ask for help. Sample lesson by Ahmad Umar.">
+<meta property="og:type" content="website">
+<style>
+:root{--ink:#1c2430;--muted:#59636f;--bg:#f3f5f9;--card:#fff;--brand:#2b4acb;--brand-ink:#1f369c;--soft:#eef1fd;--line:#d6dce6;--ok-bg:#e4f5e9;--ok-ink:#155a2a;--ok-line:#2f8a4a;--no-bg:#fdeaea;--no-ink:#8f1c1c;--no-line:#c53030;--sun:#e0a800;--sun-bg:#fff8e1}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+[hidden]{display:none!important}
+.wrap{max-width:560px;margin:0 auto;padding:14px 12px 36px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.85rem;color:var(--muted);margin:2px 4px 8px}
+.bar strong{color:var(--ink)}
+.progress{height:8px;background:#dde3ed;border-radius:99px;overflow:hidden;margin:0 0 12px}
+.progress span{display:block;height:100%;width:0;background:var(--brand);border-radius:99px;transition:width .3s ease}
+.card{background:var(--card);border-radius:18px;padding:22px 18px 24px;box-shadow:0 1px 2px rgba(16,24,40,.06),0 6px 20px rgba(16,24,40,.06)}
+.kicker{display:block;font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--brand)}
+h1{font-size:1.75rem;line-height:1.2;margin:.2em 0 .45em}
+h2{font-size:1.4rem;line-height:1.25;margin:.2em 0 .5em}
+h3{font-size:1.08rem;line-height:1.35;margin:1.3em 0 .45em}
+h1:focus,h2:focus{outline:none}
+p{margin:.55em 0}
+a{color:var(--brand-ink)}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#eef1f6;padding:1px 5px;border-radius:5px;font-size:.9em}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.center{text-align:center}
+.meta-line{color:var(--muted);font-size:.9rem;margin:14px 0 4px}
+ul.clean{margin:.3em 0 .6em;padding-left:1.25em}
+.btn{display:block;width:100%;min-height:52px;margin:18px 0 6px;padding:12px 16px;border:0;border-radius:12px;background:var(--brand);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--brand-ink)}
+.btn.secondary{background:#fff;color:var(--brand-ink);border:2px solid var(--brand)}
+.btn.secondary:hover{background:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row .btn{flex:1 1 150px;width:auto;margin:12px 0 4px}
+.choice,.pick{display:block;position:relative;width:100%;min-height:52px;margin:10px 0;padding:12px 14px 12px 46px;text-align:left;font:inherit;line-height:1.4;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px;cursor:pointer}
+.choice::before,.pick::before{content:"";position:absolute;left:14px;top:50%;width:20px;height:20px;margin-top:-10px;border:2px solid #8d97a6;border-radius:50%;background:#fff;color:#fff;font-size:13px;font-weight:700;line-height:16px;text-align:center}
+.pick::before{border-radius:6px}
+.choice:hover,.pick:hover{border-color:#9fb0ea}
+.choice.selected{border-color:var(--brand);background:var(--soft)}
+.choice[aria-pressed="true"]::before{border-color:var(--brand);background:radial-gradient(circle,var(--brand) 42%,#fff 48%)}
+.pick[aria-pressed="true"]{border-color:var(--brand);background:var(--soft)}
+.pick[aria-pressed="true"]::before{content:"✓";background:var(--brand);border-color:var(--brand)}
+.choice.correct,.pick.correct{border-color:var(--ok-line);background:var(--ok-bg)}
+.choice.correct::before{content:"✓";background:var(--ok-line);border-color:var(--ok-line)}
+.choice.wrong{border-color:var(--no-line);background:var(--no-bg)}
+.choice.wrong::before{content:"✗";background:var(--no-line);border-color:var(--no-line)}
+.choice.meh{border-color:var(--sun);background:var(--sun-bg)}
+.q.done .choice,.pick:disabled{cursor:default}
+.pick:disabled{color:var(--ink);opacity:1}
+.feedback{display:none;margin:12px 0 4px;padding:12px 14px;border-radius:12px;line-height:1.5}
+.feedback.show{display:block}
+.feedback.ok{background:var(--ok-bg);color:var(--ok-ink)}
+.feedback.no{background:var(--no-bg);color:var(--no-ink)}
+.feedback.info{background:var(--soft);color:#1d2a66}
+.who{display:flex;gap:12px;align-items:center;margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fafbfe}
+.avatar{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#fff;font-weight:800}
+.thought{margin:14px 0;padding:12px 14px;background:var(--sun-bg);border:2px dashed var(--sun);border-radius:14px;font-style:italic}
+.timeline{list-style:none;margin:14px 0 6px;padding:0 0 0 18px;border-left:3px solid var(--line)}
+.timeline li{position:relative;margin:8px 0}
+.timeline li::before{content:"";position:absolute;left:-26px;top:.5em;width:13px;height:13px;border-radius:50%;background:#9aa4b2}
+.timeline li:last-child::before{background:var(--no-line)}
+.rule{margin:16px 0;padding:12px 14px;background:var(--sun-bg);border-left:5px solid var(--sun);border-radius:10px}
+.tip{margin:16px 0;padding:12px 14px;background:var(--soft);border-radius:10px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px;padding:0;list-style:none}
+.steps li{padding:6px 12px;border-radius:99px;background:var(--soft);color:var(--brand-ink);font-weight:700;font-size:.95rem}
+.fx{display:flex;gap:10px;align-items:center;margin:12px 0 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px 10px 0 0;border-bottom:0;background:#fafbfd;font-size:.9rem}
+.fx b{font-style:italic;color:var(--muted)}
+.sheet{margin:0 0 8px;border:1px solid var(--line);border-radius:0 0 10px 10px;overflow-x:auto}
+.sheet table{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+.sheet th,.sheet td{padding:0;border:1px solid var(--line);white-space:nowrap}
+.sheet thead th,.sheet tbody th{background:#eef1f6;color:var(--muted);font-weight:600;font-size:.8rem;text-align:center;padding:4px 6px}
+.sheet td>span,.sheet td>button{display:block;width:100%;min-height:44px;padding:9px 8px;line-height:24px;text-align:left}
+.sheet td>button{margin:0;border:0;background:#fff;color:var(--ink);font:inherit;cursor:pointer;box-shadow:inset 0 0 0 2px #c9d3f5}
+.sheet td>button:hover{background:var(--soft)}
+.sheet td>button.correct{background:var(--ok-bg);box-shadow:inset 0 0 0 3px var(--ok-line)}
+.sheet td>button.wrong{background:var(--no-bg);box-shadow:inset 0 0 0 2px var(--no-line)}
+.err{color:var(--no-ink)!important;font-weight:700}
+.okcell{color:var(--ok-ink);font-weight:700;background:var(--ok-bg)}
+.errbox{margin:6px 0 10px;padding:10px 12px;border-radius:10px;background:var(--no-bg);color:var(--no-ink);font-size:.92rem}
+.more{margin:12px 0;padding:10px 12px;border:2px dashed var(--no-line);border-radius:10px;background:#fff7f7;font-size:.95rem}
+.chat{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.msg{display:flex;gap:10px;align-items:flex-start}
+.msg .avatar{width:36px;height:36px;font-size:.9rem}
+.bubble{flex:1;min-width:0;padding:10px 12px;background:#f1f3f7;border-radius:4px 16px 16px 16px;line-height:1.45}
+.msg.me .bubble{background:var(--soft)}
+.bubble .name{margin-bottom:2px;font-size:.85rem;font-weight:700}
+.bubble .name span{color:var(--muted);font-weight:400}
+.shot{display:inline-block;margin-top:6px;padding:2px 8px;border:1px dashed #8d97a6;border-radius:6px;color:var(--muted);font-size:.8rem}
+.typing{padding-left:46px;color:var(--muted);font-style:italic;font-size:.9rem}
+.reacts{margin:2px 0 0 46px;color:var(--muted);font-size:.9rem}
+label{display:block;margin:16px 0 6px;font-weight:700}
+label.check{display:flex;gap:10px;align-items:center;font-weight:400}
+label.check input{width:22px;height:22px;margin:0}
+input[type=text],textarea{width:100%;padding:12px;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px}
+input[type=text]:focus,textarea:focus{border-color:var(--brand);outline:none}
+textarea{min-height:200px;line-height:1.45;resize:vertical}
+.helpcard{margin:10px 0;padding:14px 16px 10px;border:2px solid var(--brand);border-radius:16px;background:#fbfcff}
+.helpcard ol{margin:0;padding-left:1.3em}
+.helpcard li{margin:6px 0}
+.summary{margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fafbfe}
+.scoreline{font-weight:700}
+:focus-visible{outline:3px solid var(--brand-ink);outline-offset:2px}
+.reveal{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.notes h2{margin-top:1.5em;font-size:1.2rem}
+.notes ul,.notes ol{padding-left:1.25em}
+.notes li{margin:6px 0}
+.foot{margin:16px 6px 0;color:var(--muted);font-size:.8rem;text-align:center}
+@media (min-width:600px){.card{padding:28px 30px 30px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<div id="app">
+<div id="topbar" hidden>
+  <div class="bar"><strong>Stuck? 4 steps</strong><span id="partLabel">Part 1 of 9</span></div>
+  <div class="progress" id="progWrap" role="progressbar" aria-label="Lesson progress" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1"><span id="prog"></span></div>
+</div>
+
+<div class="card">
+
+<!-- 0. START -->
+<section class="screen" id="s0">
+  <span class="kicker">A 10-minute lesson</span>
+  <h1>Stuck? 4 steps to keep going</h1>
+  <p>Everyone gets stuck when they learn something new. This lesson shows you what to do next, so being stuck does not stop you.</p>
+  <p><strong>By the end, you will be able to:</strong></p>
+  <ul class="clean">
+    <li>use 4 steps to get yourself unstuck</li>
+    <li>write a clear question that gets a fast answer</li>
+  </ul>
+  <p class="meta-line">About 10 minutes · Made for phones · Works without internet once it opens</p>
+  <button class="btn" data-go="1">Start the lesson</button>
+  <p class="small center"><a href="#notes">For reviewers: read the designer’s notes</a></p>
+</section>
+
+<!-- 1. CHECK-IN -->
+<section class="screen" id="s1" hidden>
+  <span class="kicker">Check-in</span>
+  <h2>First, how is your learning going this week?</h2>
+  <p class="muted">There is no wrong answer.</p>
+  <div class="q" data-mode="any" data-store="checkin" data-next="n1">
+    <button class="choice" data-c="i" data-label="Going well" data-fb="Great to hear. Keep this lesson in your pocket. Everyone gets stuck at some point, even experts.">Going well</button>
+    <button class="choice" data-c="i" data-label="A bit stuck" data-fb="Thank you for telling me. Saying it is often the hardest part. This lesson is for you.">A bit stuck</button>
+    <button class="choice" data-c="i" data-label="Very stuck" data-fb="Thank you for being honest. You are not alone, and you are in the right place. Let’s work through it together.">Very stuck</button>
+    <button class="choice" data-c="i" data-label="I’d rather not say" data-fb="That’s okay. You can keep it to yourself. The steps in this lesson will still help.">I’d rather not say</button>
+    <div class="feedback" aria-live="polite"></div>
+  </div>
+  <div id="n1" hidden><button class="btn" data-go="next">Continue</button></div>
+</section>
+
+<!-- 2. STORY -->
+<section class="screen" id="s2" hidden>
+  <span class="kicker">Meet Zainab</span>
+  <h2>Zainab is stuck, and nobody knows</h2>
+  <div class="who">
+    <div class="avatar" style="background:#8a4fbf" aria-hidden="true">Z</div>
+    <div><strong>Zainab, 22</strong><br><span class="muted small">Kaduna, Nigeria. Learning data analysis in the evenings, after work.</span></div>
+  </div>
+  <p>Zainab is working on her project: a sales sheet for a small shop. She wrote a formula to add up each day’s sales. It shows an error.</p>
+  <p>She opens the community chat. Everyone seems to be sharing finished work.</p>
+  <div class="thought"><span class="sr-only">Zainab thinks: </span>“My question is too simple. People will think I’m slow. I’ll figure it out myself.”</div>
+  <ol class="timeline">
+    <li><strong>Monday:</strong> she tries for two hours. Still stuck.</li>
+    <li><strong>Tuesday:</strong> she opens the project, sees the error, and closes it.</li>
+    <li><strong>Wednesday:</strong> she doesn’t open it at all.</li>
+    <li><strong>Thursday:</strong> “Maybe this course is not for me.”</li>
+  </ol>
+  <h3>Have you ever felt like Zainab?</h3>
+  <div class="q" data-mode="any" data-next="n2">
+    <button class="choice" data-c="i" data-fb="You are not alone. Many learners feel this way.">Yes</button>
+    <button class="choice" data-c="i" data-fb="Most of us have, at some point.">Sometimes</button>
+    <button class="choice" data-c="i" data-fb="Good. This lesson will also help you help others.">Not really</button>
+    <div class="feedback" aria-live="polite"></div>
+  </div>
+  <div id="n2" hidden>
+    <div class="rule">
+      <p><strong>Here is the problem.</strong> The learners who need help the most are often the ones who never ask. In a classroom, a teacher might notice. Online, nobody can see you. Silence looks the same as “I’m fine.”</p>
+      <p>Being stuck is normal. It means you are doing something hard. What matters is what you do next.</p>
+    </div>
+    <p><strong>The 4 steps:</strong></p>
+    <ol class="steps"><li>1 Look</li><li>2 Try</li><li>3 Ask</li><li>4 Share</li></ol>
+    <button class="btn" data-go="next">Learn step 1</button>
+  </div>
+</section>
+
+<!-- 3. LOOK -->
+<section class="screen" id="s3" hidden>
+  <span class="kicker">Step 1 of 4</span>
+  <h2>Look: read it again, slowly</h2>
+  <p>When something breaks, we often panic and stop reading. Go back. Read the error, and look closely at what it points to.</p>
+  <div class="q" data-mode="retry" data-next="n3">
+    <div class="fx"><b>fx</b><span>Formula in D2: <code>=B2+C2</code> (Cash + Transfer)</span></div>
+    <div class="sheet">
+      <table>
+        <thead><tr><th scope="col"><span class="sr-only">Row</span></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1</th><td><span><b>Day</b></span></td><td><span><b>Cash</b></span></td><td><span><b>Transfer</b></span></td><td><span><b>Total</b></span></td></tr>
+          <tr><th scope="row">2</th><td><span>Mon</span></td>
+            <td><button data-c="0" aria-label="Cell B2: 12000" data-fb="Look inside B2: 12000 is a number, so B2 is fine. Check the other cell the formula uses.">12000</button></td>
+            <td><button data-c="1" aria-label="Cell C2: 5000 naira" data-fb="C2 has the word “naira” in it. A spreadsheet cannot add words to numbers. Zainab copied it from a bank text message, and the word came with it.">5000 naira</button></td>
+            <td><button data-c="0" class="err" aria-label="Cell D2: error, #VALUE!" data-fb="D2 shows the error, but the problem comes from a cell that D2 uses. D2 adds B2 and C2. Which one has text in it?">#VALUE!</button></td></tr>
+          <tr><th scope="row">3</th><td><span>Tue</span></td><td><span>8500</span></td>
+            <td><button data-c="0" aria-label="Cell C3: 3000" data-fb="C3 is a plain number, and row 3 works fine. Compare it with row 2.">3000</button></td>
+            <td><span>11500</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="errbox"><strong>#VALUE!</strong> This formula needs numbers, but one of the cells it uses has text in it.</div>
+    <p><strong>Tap the cell that is causing the error.</strong></p>
+    <div class="feedback" aria-live="polite"></div>
+  </div>
+  <div id="n3" hidden>
+    <p>Looking closely found the clue. Now Zainab knows what is wrong. Next, she needs to try a fix.</p>
+    <button class="btn" data-go="next">Learn step 2</button>
+  </div>
+</section>
+
+<!-- 4. TRY -->
+<section class="screen" id="s4" hidden>
+  <span class="kicker">Step 2 of 4</span>
+  <h2>Try: test one small change</h2>
+  <p>Don’t change everything at once. Make one small, safe change and see what happens. Give it about 30 minutes.</p>
+  <div class="fx"><b>fx</b><span>Formula in D2: <code>=B2+C2</code></span></div>
+  <div class="sheet">
+    <table>
+      <thead><tr><th scope="col"><span class="sr-only">Row</span></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1</th><td><span><b>Day</b></span></td><td><span><b>Cash</b></span></td><td><span><b>Transfer</b></span></td><td><span><b>Total</b></span></td></tr>
+        <tr><th scope="row">2</th><td><span>Mon</span></td><td><span>12000</span></td><td><span id="tC2">5000 naira</span></td><td><span id="tD2" class="err">#VALUE!</span></td></tr>
+        <tr><th scope="row">3</th><td><span>Tue</span></td><td><span>8500</span></td><td><span>3000</span></td><td><span>11500</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3>What should Zainab try first?</h3>
+  <div class="q" data-mode="retry" data-next="n4a" data-hook="fixC2">
+    <button class="choice" data-c="0" data-fb="That is a big change, and she would lose her data. Start small.">Delete the whole Transfer column and start again</button>
+    <button class="choice" data-c="1" data-fb="One small change that she can easily undo.">Change C2 to 5000, without the word “naira”</button>
+    <button class="choice" data-c="0" data-fb="That costs hours, and the same problem may come back. Try one small change first.">Start the whole project again from zero</button>
+    <div class="feedback" aria-live="polite"></div>
+  </div>
+  <div id="n4a" hidden>
+    <p><strong>It worked!</strong> D2 now shows 17000.</p>
+    <p>But then Zainab scrolls down…</p>
+    <div class="more">Rows 4 to 203: <strong>200 more rows</strong> with “naira” in the Transfer column.</div>
+    <h3>She has been trying for 30 minutes. Fixing 200 cells one by one could take 2 hours. What now?</h3>
+    <div class="q" data-mode="retry" data-next="n4b">
+      <button class="choice" data-c="i" data-fb="That would work, but it could cost her 2 hours. Someone may know a faster way.">Fix all 200 by hand tonight</button>
+      <button class="choice" data-c="0" data-fb="Stopping is how Zainab lost a whole week. Being stuck is a sign to change what you are doing, not to stop.">Stop for today and hope it’s easier tomorrow</button>
+      <button class="choice" data-c="1" data-fb="She has looked, and she has tried. Now a clear question can save her hours.">Ask for help</button>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+  </div>
+  <div id="n4b" hidden>
+    <div class="rule"><strong>The 30-minute rule:</strong> if you have looked and tried for about 30 minutes and you are still stuck, it’s time to ask.</div>
+    <button class="btn" data-go="next">Learn step 3</button>
+  </div>
+</section>
+
+<!-- 5. ASK -->
+<section class="screen" id="s5" hidden>
+  <span class="kicker">Step 3 of 4</span>
+  <h2>Ask: make it easy to help you</h2>
+  <p>A clear question gets a fast answer. A vague question gets silence.</p>
+  <h3>Two learners posted today. Which one will get help faster?</h3>
+  <div class="chat">
+    <div class="msg"><div class="avatar" style="background:#5b6573" aria-hidden="true">1</div><div class="bubble"><div class="name">Message 1</div>my chart is not showing pls help 🙏🙏</div></div>
+    <div class="msg"><div class="avatar" style="background:#3557c9" aria-hidden="true">2</div><div class="bubble"><div class="name">Message 2</div>My chart is empty. I selected A1 to B20 and clicked Insert Chart, but no bars show. What could I be missing? <span class="shot">screenshot attached</span></div></div>
+  </div>
+  <div class="q" data-mode="retry" data-next="n5a">
+    <button class="choice" data-c="0" data-fb="It is short, but nobody knows what is wrong. Helpers would have to ask questions first, and many will just scroll past.">Message 1</button>
+    <button class="choice" data-c="1" data-fb="Message 2 says what they want, what they tried, and what happened. Someone can answer in one reply.">Message 2</button>
+    <div class="feedback" aria-live="polite"></div>
+  </div>
+  <div id="n5a" hidden>
+    <h3>Now help Zainab write her question.</h3>
+    <p>Tap every part she should include. Then check.</p>
+    <div id="askBuild">
+      <button class="pick" aria-pressed="false" data-good="1">What she is trying to do: add Cash and Transfer for each day</button>
+      <button class="pick" aria-pressed="false" data-good="0" data-fb="You never need to say sorry for asking. Questions help everyone learn.">“Sorry, this is probably a stupid question”</button>
+      <button class="pick" aria-pressed="false" data-good="1">What she tried: removing “naira” from one cell, which worked</button>
+      <button class="pick" aria-pressed="false" data-good="0" data-fb="Capital letters and “urgent” don’t help anyone answer. Clear details do.">“URGENT!!! Please help me now!!!”</button>
+      <button class="pick" aria-pressed="false" data-good="1">What happened: 200 more rows still show #VALUE!</button>
+      <button class="pick" aria-pressed="false" data-good="1">A screenshot of the sheet</button>
+    </div>
+    <button class="btn" id="checkAsk">Check her question</button>
+    <div class="feedback" id="askFb" aria-live="polite"></div>
+  </div>
+  <div id="askPosted" hidden>
+    <p class="muted small">Zainab posts it in the community:</p>
+    <div class="chat">
+      <div class="msg me"><div class="avatar" style="background:#8a4fbf" aria-hidden="true">Z</div><div class="bubble"><div class="name">Zainab <span>· Kaduna</span></div>Hi everyone. I’m adding Cash and Transfer for each day. Some Transfer cells have text like “5000 naira”. I removed “naira” from one cell and it worked, but 200 more rows still show #VALUE!. Is there a quick way to fix them all? <span class="shot">screenshot attached</span></div></div>
+      <div class="typing" id="kTyping">Kwame is typing…</div>
+      <div class="msg" id="kReply" hidden><div class="avatar" style="background:#0f7b6c" aria-hidden="true">K</div><div class="bubble"><div class="name">Kwame <span>· Accra · 12 minutes later</span></div>Select column C and open Find and replace. In Find, type a space and then naira. Leave Replace with empty. Click Replace all. Done!</div></div>
+    </div>
+  </div>
+  <div id="n5b" hidden>
+    <div class="tip"><strong>Shy to post in the big group?</strong> Ask a study buddy or a mentor first. A clear question works anywhere.</div>
+    <button class="btn" data-go="next">Learn step 4</button>
+  </div>
+</section>
+
+<!-- 6. SHARE -->
+<section class="screen" id="s6" hidden>
+  <span class="kicker">Step 4 of 4</span>
+  <h2>Share: pass it on</h2>
+  <p>Zainab tries Kwame’s tip. All 200 rows are fixed in one minute. Her project is moving again.</p>
+  <h3>What should Zainab do now?</h3>
+  <div class="q" data-mode="retry" data-next="n6">
+    <button class="choice" data-c="i" data-fb="She can, and that’s fine. But one more small step helps a lot of people.">Close the app and continue her project</button>
+    <button class="choice" data-c="0" data-fb="Please don’t. Someone else will need that answer tomorrow.">Delete her question, because it was too simple</button>
+    <button class="choice" data-c="1" data-fb="Now her question and the answer can help the next person who gets stuck.">Reply with what worked, and thank Kwame</button>
+    <div class="feedback" aria-live="polite"></div>
+  </div>
+  <div id="n6" hidden>
+    <div class="chat">
+      <div class="msg me"><div class="avatar" style="background:#8a4fbf" aria-hidden="true">Z</div><div class="bubble"><div class="name">Zainab</div>Thank you Kwame! Find and replace fixed all 200 rows. Tip for others: include the space before “naira”.</div></div>
+      <div class="msg"><div class="avatar" style="background:#b4501f" aria-hidden="true">W</div><div class="bubble"><div class="name">Wanjiru <span>· Nairobi</span></div>I had the same problem! I was too shy to ask. Thank you.</div></div>
+      <div class="msg"><div class="avatar" style="background:#3557c9" aria-hidden="true">Y</div><div class="bubble"><div class="name">Youssef <span>· Casablanca</span></div>Same here. This saved me hours.</div></div>
+      <p class="reacts">+ 14 others marked this as helpful</p>
+    </div>
+    <div class="rule">
+      <p><strong>Zainab thought her question was too simple. It helped 16 people who were stuck and quiet, just like her.</strong></p>
+      <p>When you share what worked, quiet learners get help without having to ask.</p>
+    </div>
+    <button class="btn" data-go="next">Quick check</button>
+  </div>
+</section>
+
+<!-- 7. QUICK CHECK -->
+<section class="screen" id="s7" hidden>
+  <span class="kicker">Quick check</span>
+  <h2>Can you use the 4 steps?</h2>
+  <p class="muted">4 short questions. Pick the best answer. Your first answer counts.</p>
+
+  <div class="q" data-mode="lock">
+    <h3>1. You see an error message you don’t understand. What is the best first step?</h3>
+    <button class="choice" data-c="0" data-fb="Asking is good, but first read it slowly. You might solve it yourself in a minute.">Post it in the group and wait for someone to explain</button>
+    <button class="choice" data-c="1" data-fb="That’s step 1: Look.">Read it again slowly, and look at what it points to</button>
+    <button class="choice" data-c="0" data-fb="A short break can help, but come back and look closely. Don’t let one day become a week.">Close the project and come back to it tomorrow</button>
+    <div class="feedback" aria-live="polite"></div>
+  </div>
+
+  <div class="q" data-mode="lock">
+    <h3>2. You have looked and tried for 40 minutes. Nothing works. You feel shy to ask. What should you do?</h3>
+    <button class="choice" data-c="0" data-fb="Trying is good, but after about 30 minutes, a question can save you hours.">Keep trying on your own, even if it takes all night</button>
+    <button class="choice" data-c="0" data-fb="Online, nobody can see that you are stuck. Silence looks the same as “I’m fine.”">Wait quietly and hope that someone notices you</button>
+    <button class="choice" data-c="1" data-fb="You have looked and tried. Now it’s time to ask, clearly.">Ask now: what you want, what you tried, what happened</button>
+    <div class="feedback" aria-live="polite"></div>
+  </div>
+
+  <div class="q" data-mode="lock">
+    <h3>3. Which question will get the fastest useful answer?</h3>
+    <button class="choice" data-c="0" data-fb="Helpers can’t tell what is wrong, so they would have to ask you first.">“Help pls, Canva is not working”</button>
+    <button class="choice" data-c="0" data-fb="It is polite and long, but it never says what the problem is. Being clear matters more than being long.">“Hello everyone, I hope you are all well. Please, I have a small problem with Canva. Can someone help me? Thank you so much.”</button>
+    <button class="choice" data-c="1" data-fb="It says what you want, what you tried, and what happened, with a screenshot.">“My Canva design won’t download. I clicked Share, then Download, then PDF. It loads, then says ‘Something went wrong’. What can I try?” (with a screenshot)</button>
+    <div class="feedback" aria-live="polite"></div>
+  </div>
+
+  <div class="q" data-mode="lock">
+    <h3>4. A friend helped you fix your problem. What is the best next step?</h3>
+    <button class="choice" data-c="1" data-fb="Your answer can help quiet learners who never ask.">Post what worked as a reply under your question</button>
+    <button class="choice" data-c="0" data-fb="It’s fixed for you. Sharing helps the next person who gets stuck.">Nothing more. It’s fixed, so you can move on</button>
+    <button class="choice" data-c="0" data-fb="Keep it. Questions and answers help others find solutions.">Delete your question, since it’s answered now</button>
+    <div class="feedback" aria-live="polite"></div>
+  </div>
+
+  <div id="quizDone" hidden>
+    <p class="scoreline" id="quizScore"></p>
+    <button class="btn" data-go="next">Your turn</button>
+  </div>
+</section>
+
+<!-- 8. YOUR TURN -->
+<section class="screen" id="s8" hidden>
+  <span class="kicker">Your turn</span>
+  <h2>Write your own question</h2>
+  <p>Think of something you are stuck on right now, in this course or anywhere else. Fill in the boxes. Short answers are fine.</p>
+  <label for="f1">1. What are you trying to do?</label>
+  <input type="text" id="f1" placeholder="e.g. make a chart of my monthly sales" autocomplete="off">
+  <label for="f2">2. What have you tried?</label>
+  <input type="text" id="f2" placeholder="e.g. I selected the data and clicked Insert Chart" autocomplete="off">
+  <label for="f3">3. What happened?</label>
+  <input type="text" id="f3" placeholder="e.g. the chart is empty" autocomplete="off">
+  <label for="f4">4. What is your question?</label>
+  <input type="text" id="f4" placeholder="e.g. What could I be missing?" autocomplete="off">
+  <label class="check"><input type="checkbox" id="f5"> I will add a screenshot</label>
+  <button class="btn" id="buildQ">Build my question</button>
+  <div class="feedback" id="qNote" aria-live="polite"></div>
+  <div id="qResult" hidden>
+    <label for="qOut">Your question (you can edit it):</label>
+    <textarea id="qOut" rows="8"></textarea>
+    <div class="row">
+      <button class="btn" id="copyQ">Copy</button>
+      <button class="btn secondary" id="saveQ">Save on this phone</button>
+    </div>
+    <div class="feedback" id="qNote2" aria-live="polite"></div>
+  </div>
+  <h3>Your help card</h3>
+  <div class="helpcard">
+    <ol>
+      <li><strong>Look.</strong> Read the error again, slowly. Find what it points to.</li>
+      <li><strong>Try.</strong> Make one small change. Give it about 30 minutes.</li>
+      <li><strong>Ask.</strong> Say what you want, what you tried and what happened. Add a screenshot.</li>
+      <li><strong>Share.</strong> Post what worked. Someone quiet needs it.</li>
+    </ol>
+    <p class="small muted">Take a screenshot of this card so you have it next time.</p>
+  </div>
+  <button class="btn" data-go="next">Finish</button>
+</section>
+
+<!-- 9. FINISH -->
+<section class="screen" id="s9" hidden>
+  <span class="kicker">Last check-in</span>
+  <h2>Well done. You finished!</h2>
+  <p>How ready do you feel to get unstuck next time?</p>
+  <div class="q" data-mode="any" data-store="feel" data-next="n9">
+    <button class="choice" data-c="i" data-label="Not ready yet" data-fb="That’s okay. Keep your help card close, and start with step 1 next time.">Not ready yet</button>
+    <button class="choice" data-c="i" data-label="A little ready" data-fb="Good start. The 4 steps get easier every time you use them.">A little ready</button>
+    <button class="choice" data-c="i" data-label="Ready" data-fb="Great. Next time you are stuck, you know what to do.">Ready</button>
+    <button class="choice" data-c="i" data-label="Very ready" data-fb="Excellent. And when you see a quiet learner who is stuck, you can help them too.">Very ready</button>
+    <div class="feedback" aria-live="polite"></div>
+  </div>
+  <div id="n9" hidden>
+    <div class="summary">
+      <p id="sumStart"></p>
+      <p id="sumScore"></p>
+    </div>
+    <div class="rule"><strong>Remember:</strong> being stuck is normal. Staying silent is what stops people. Look, try, ask, share.</div>
+    <button class="btn secondary" data-go="restart">Start again</button>
+    <p class="small center"><a href="#notes">For reviewers: read the designer’s notes</a></p>
+  </div>
+</section>
+
+</div>
+</div>
+
+<!-- DESIGNER'S NOTES -->
+<article id="notes" class="card notes" hidden>
+  <p class="small"><a href="#lesson">← Back to the lesson</a></p>
+  <span class="kicker">For reviewers</span>
+  <h1>Designer’s notes</h1>
+  <p class="muted">“Stuck? 4 steps to keep going”, a sample lesson by Ahmad Umar</p>
+
+  <h2>Why I made this</h2>
+  <p>I teach ICT and robotics at a school in Kaduna, from kindergarten to senior secondary. When my students work on their own computers, I have noticed a pattern. The active students call me when they get stuck, so when they are quiet, I know they are fine. The quiet students are different. They get stuck and say nothing. So I walk over and ask if they are okay. Only then do they tell me they are stuck, and we go over it again together.</p>
+  <p>Online, nobody can walk over. ALX is now fully self-paced, so many learners study alone, around work and family. A quiet learner who gets stuck doesn’t raise a hand. They just stop opening the course.</p>
+  <p>I wanted to build that “walk over and ask” moment into a lesson.</p>
+
+  <h2>What I found</h2>
+  <ul>
+    <li>ALX moved to fully self-paced learning in 2026, so that learning fits around work, family and side hustles.</li>
+    <li>In public reviews, learners praise ALX’s projects and community. Some also ask for quicker feedback and more mentorship, and say the content feels heavy when you are working.</li>
+    <li>Research matches what I see in class. Students who most need help are often among the least likely to ask for it (Karabenick &amp; Knapp, 1988). Online, most learners stay silent: in the first edX course, only 3% of students took part in the discussion forum (Breslow et al., 2013).</li>
+  </ul>
+
+  <h2>Who it is for</h2>
+  <p>Any ALX learner, in any programme, because everyone gets stuck. I wrote it especially for quiet learners who don’t ask.</p>
+
+  <h2>Learning outcome</h2>
+  <p>By the end, learners can use 4 steps (Look, Try, Ask, Share) to get unstuck, and write a clear question that gets a fast, useful answer.</p>
+
+  <h2>How the lesson works</h2>
+  <ol>
+    <li><strong>Check-in.</strong> The online version of a teacher asking “are you okay?”. It includes “I’d rather not say”.</li>
+    <li><strong>Story.</strong> Zainab, a quiet learner, gets stuck and goes silent for a week.</li>
+    <li><strong>The 4 steps (parts 3 to 6).</strong> Each step is practice, not reading. Learners find the cell causing an error, choose a small fix, build a clear question, and decide what to do once it’s solved.</li>
+    <li><strong>Quick check.</strong> 4 scenario questions, one for each step, with feedback on every answer.</li>
+    <li><strong>Your turn.</strong> Learners write a real question about their own problem, copy it, and keep a help card.</li>
+    <li><strong>Last check-in.</strong> How ready they feel now, shown next to how they felt at the start.</li>
+  </ol>
+
+  <h2>Design choices</h2>
+  <ul>
+    <li><strong>Phone first.</strong> Big buttons and one idea at a time.</li>
+    <li><strong>Low data.</strong> The whole lesson is one small file (about 50 KB) with no videos or images to download. Once it opens, it works without internet.</li>
+    <li><strong>Plain English.</strong> Many ALX learners read English as a second language, so I kept the sentences short.</li>
+    <li><strong>Accessible.</strong> High-contrast colours, works with a keyboard and screen readers, and right or wrong is shown with words, not colour alone.</li>
+    <li><strong>Safe for quiet learners.</strong> The lesson tells learners they never need to say sorry for asking, and suggests asking a study buddy or mentor first if the big group feels scary.</li>
+    <li><strong>Africa-wide.</strong> The learners in the story are from Kaduna, Accra, Nairobi and Casablanca.</li>
+  </ul>
+
+  <h2>How ALX could measure it</h2>
+  <ul>
+    <li>Check-in answers at the start and the end: does confidence go up?</li>
+    <li>Quick check results by step: which step do learners find hardest?</li>
+    <li>In the community: fewer unanswered questions, faster first replies, and more learners answering each other.</li>
+    <li>In the course: fewer learners who stop after getting stuck.</li>
+  </ul>
+
+  <h2>One idea to test next</h2>
+  <p>A gentle message when a learner hasn’t moved forward for a few days: “Are you stuck? Here’s what to do,” with a link to this lesson. It is the online version of walking over to the quiet student. If ALX already does something like this, I would love to learn how it works.</p>
+
+  <h2>If I join ALX</h2>
+  <ul>
+    <li><strong>Month 1:</strong> learn ALX’s design frameworks and tools, go through a programme as a learner, and read learner feedback.</li>
+    <li><strong>Month 2:</strong> pick one module where learners get stuck, make it shorter and phone-friendly, and test it with a small group.</li>
+    <li><strong>Month 3:</strong> measure what changed, share what worked with the team, and add it to our design guides.</li>
+  </ul>
+
+  <h2>About me</h2>
+  <p>Ahmad Umar, ICT &amp; Robotics Instructor in Kaduna. First Class B.Eng in Electrical &amp; Electronics Engineering (Baze University). I also built RoboLab, an offline Arduino and Blockly simulator that my students use in our school’s robotics lab.</p>
+  <p>This lesson is built with HTML, CSS and plain JavaScript. No libraries and no tracking. GitHub: <a href="https://github.com/yakawada">github.com/yakawada</a></p>
+
+  <h2>Sources</h2>
+  <ul class="small">
+    <li>ALX: <a href="https://www.alxafrica.com/news-press/alx-builds-africas-workforce-as-a-competitor-in-the-ai-driven-global-economy/">ALX builds Africa’s workforce as a competitor in the AI-driven global economy</a></li>
+    <li>ALX Africa learner reviews on <a href="https://www.trustpilot.com/review/www.alxafrica.com">Trustpilot</a></li>
+    <li>Karabenick &amp; Knapp (1988) and Breslow et al. (2013), on help-seeking and online forum use</li>
+  </ul>
+  <p class="small muted">This is a sample lesson I made for my ALX Learning Experience Designer application. It is not an official ALX course.</p>
+  <p class="small"><a href="#lesson">← Back to the lesson</a></p>
+</article>
+
+<p class="foot">A sample lesson by Ahmad Umar. Not an official ALX course.</p>
+</main>
+
+<noscript><p style="text-align:center;padding:16px">This lesson needs JavaScript turned on.</p></noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  var app = document.getElementById('app');
+  var notes = document.getElementById('notes');
+  var pristine = app.innerHTML;          // used by "Start again"
+  var TOTAL = 9;                         // parts after the start screen
+  var KEY = 'stuckLesson.v1';            // where "Save on this phone" keeps the question
+  var current = 0;
+  var state;
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function resetState() { state = { checkin: null, feel: null, answered: 0, score: 0 }; }
+  resetState();
+
+  function byId(id) { return document.getElementById(id); }
+  function all(sel, root) { return Array.prototype.slice.call((root || app).querySelectorAll(sel)); }
+
+  function focusHeading(root) {
+    var h = root && root.querySelector('h1, h2');
+    if (!h) return;
+    h.setAttribute('tabindex', '-1');
+    try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); }
+  }
+
+  // Show one screen at a time
+  function show(n) {
+    var list = all('.screen');
+    if (n < 0 || n >= list.length) return;
+    list.forEach(function (s, i) { s.hidden = i !== n; });
+    current = n;
+    byId('topbar').hidden = n === 0;
+    if (n > 0) {
+      byId('prog').style.width = Math.round((n / TOTAL) * 100) + '%';
+      byId('partLabel').textContent = 'Part ' + n + ' of ' + TOTAL;
+      byId('progWrap').setAttribute('aria-valuenow', String(n));
+    }
+    if (n === 8) loadSaved();
+    window.scrollTo(0, 0);
+    focusHeading(list[n]);
+  }
+
+  // Show the next part of a screen
+  function reveal(el) {
+    if (typeof el === 'string') el = byId(el);
+    if (!el || !el.hidden) return;
+    el.hidden = false;
+    if (!reduce) el.classList.add('reveal');
+    setTimeout(function () {
+      try { el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' }); } catch (e) {}
+    }, 60);
+  }
+
+  function setFeedback(fb, kind, lead, text) {
+    if (!fb) return;
+    fb.className = 'feedback show ' + kind;
+    fb.textContent = '';
+    if (lead) {
+      var s = document.createElement('strong');
+      s.textContent = lead + ' ';
+      fb.appendChild(s);
+    }
+    fb.appendChild(document.createTextNode(text));
+  }
+
+  var hooks = {
+    fixC2: function () {
+      var c = byId('tC2'), d = byId('tD2');
+      if (c) c.textContent = '5000';
+      if (d) { d.textContent = '17000'; d.className = 'okcell'; }
+    }
+  };
+
+  // One handler for every choice button.
+  // data-mode="any"   : no right answer (check-ins)
+  // data-mode="retry" : keep trying until right (lesson steps)
+  // data-mode="lock"  : first answer counts (quick check)
+  function answer(b) {
+    var q = b.closest('.q');
+    if (!q || q.classList.contains('done')) return;
+    var mode = q.getAttribute('data-mode') || 'retry';
+    var c = b.getAttribute('data-c');
+    var text = b.getAttribute('data-fb') || '';
+    var fb = q.querySelector('.feedback');
+    var opts = all('[data-c]', q);
+
+    if (mode === 'any') {
+      opts.forEach(function (x) { x.classList.remove('selected'); x.setAttribute('aria-pressed', 'false'); });
+      b.classList.add('selected');
+      b.setAttribute('aria-pressed', 'true');
+      var key = q.getAttribute('data-store');
+      if (key) state[key] = b.getAttribute('data-label') || b.textContent.trim();
+      setFeedback(fb, 'info', '', text);
+      if (key === 'feel') updateSummary();
+      reveal(q.getAttribute('data-next'));
+      return;
+    }
+
+    if (mode === 'lock') {
+      q.classList.add('done');
+      b.setAttribute('aria-pressed', 'true');
+      opts.forEach(function (x) {
+        x.setAttribute('aria-disabled', 'true');
+        if (x.getAttribute('data-c') === '1') x.classList.add('correct');
+      });
+      if (c === '1') {
+        state.score++;
+        setFeedback(fb, 'ok', '✓ Right.', text);
+      } else {
+        b.classList.add('wrong');
+        setFeedback(fb, 'no', '✗ Not quite.', text + ' The best answer is marked with ✓.');
+      }
+      state.answered++;
+      if (state.answered === all('.q[data-mode="lock"]').length) {
+        byId('quizScore').textContent = 'You got ' + state.score + ' of ' + state.answered + ' right on the first try.' +
+          (state.score === state.answered ? ' Excellent!' : ' Read the feedback above, then carry on.');
+        reveal('quizDone');
+      }
+      return;
+    }
+
+    // retry mode
+    opts.forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+    b.setAttribute('aria-pressed', 'true');
+    if (c === '1') {
+      q.classList.add('done');
+      b.classList.add('correct');
+      setFeedback(fb, 'ok', '✓ Yes.', text);
+      var hook = q.getAttribute('data-hook');
+      if (hook && hooks[hook]) hooks[hook]();
+      reveal(q.getAttribute('data-next'));
+    } else if (c === 'i') {
+      b.classList.add('meh');
+      setFeedback(fb, 'info', 'Good thought.', text + ' Try another answer.');
+    } else {
+      b.classList.add('wrong');
+      setFeedback(fb, 'no', '✗ Not quite.', text + ' Try again.');
+    }
+  }
+
+  // Step 3: build Zainab's question
+  function checkAsk() {
+    var box = byId('askBuild');
+    if (box.classList.contains('done')) return;
+    var picks = all('.pick', box);
+    var fb = byId('askFb');
+    var tips = [], missing = 0, chosen = 0;
+    picks.forEach(function (p) {
+      var on = p.getAttribute('aria-pressed') === 'true';
+      var good = p.getAttribute('data-good') === '1';
+      if (on) chosen++;
+      if (on && !good) tips.push(p.getAttribute('data-fb'));
+      if (!on && good) missing++;
+    });
+    if (!chosen) { setFeedback(fb, 'info', '', 'Tap the parts first, then check.'); return; }
+    if (!tips.length && !missing) {
+      box.classList.add('done');
+      picks.forEach(function (p) {
+        p.disabled = true;
+        if (p.getAttribute('aria-pressed') === 'true') p.classList.add('correct');
+      });
+      byId('checkAsk').hidden = true;
+      setFeedback(fb, 'ok', '✓ Yes.', 'That question has everything a helper needs: what she wants, what she tried, what happened, and a screenshot.');
+      var typing = byId('kTyping'), reply = byId('kReply'), next = byId('n5b');
+      reveal('askPosted');
+      setTimeout(function () { typing.hidden = true; reveal(reply); reveal(next); }, reduce ? 300 : 1400);
+    } else {
+      var msg = tips.join(' ');
+      if (missing) msg += (msg ? ' ' : '') + 'Something is still missing. A good question says what you want, what you tried and what happened, and adds a screenshot.';
+      setFeedback(fb, 'no', '✗ Not yet.', msg);
+    }
+  }
+
+  // Your turn: build, copy and save the learner's own question
+  function clean(id) { return (byId(id).value || '').trim().replace(/[\s.!?]+$/, ''); }
+
+  function buildQ() {
+    var a = clean('f1'), b = clean('f2'), c = clean('f3');
+    var d = (byId('f4').value || '').trim();
+    var note = byId('qNote');
+    if (!a && !b && !c && !d) { setFeedback(note, 'info', '', 'Fill in at least one box first. Short answers are fine.'); return; }
+    var lines = ['Hi everyone, I’m stuck and would like some help.'];
+    if (a) lines.push('What I’m trying to do: ' + a + '.');
+    if (b) lines.push('What I tried: ' + b + '.');
+    if (c) lines.push('What happened: ' + c + '.');
+    if (d) lines.push('My question: ' + d + (/[?!.]$/.test(d) ? '' : '?'));
+    if (byId('f5').checked) lines.push('I’ve added a screenshot below.');
+    lines.push('Thank you!');
+    byId('qOut').value = lines.join('\n');
+    byId('qNote2').className = 'feedback';
+    reveal('qResult');
+    fit(byId('qOut'));
+    var gaps = [];
+    if (!a) gaps.push('what you are trying to do');
+    if (!b) gaps.push('what you tried');
+    if (!c) gaps.push('what happened');
+    if (gaps.length) setFeedback(note, 'info', 'Tip:', 'your question will be clearer if you also say ' + gaps.join(', ') + '.');
+    else setFeedback(note, 'ok', '✓ Ready.', 'Copy it and post it, or send it to a mentor or a study buddy.');
+  }
+
+  // Grow the question box so the whole question is visible
+  function fit(t) {
+    if (!t) return;
+    t.style.height = 'auto';
+    t.style.height = (t.scrollHeight + 4) + 'px';
+  }
+
+  function copyQ() {
+    var out = byId('qOut'), note = byId('qNote2'), txt = out.value;
+    function done(ok) {
+      if (ok) setFeedback(note, 'ok', '✓ Copied.', 'Paste it in the community, or send it to a mentor or a study buddy.');
+      else setFeedback(note, 'info', '', 'Your phone did not allow copying. Press and hold the text above, then choose Copy.');
+    }
+    function fallback() {
+      try { out.focus(); out.select(); return document.execCommand('copy'); } catch (e) { return false; }
+    }
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(fallback()); });
+      } else { done(fallback()); }
+    } catch (e) { done(false); }
+  }
+
+  function saveQ() {
+    var note = byId('qNote2');
+    var data = { f5: byId('f5').checked, text: byId('qOut').value };
+    ['f1', 'f2', 'f3', 'f4'].forEach(function (id) { data[id] = byId(id).value; });
+    try {
+      localStorage.setItem(KEY, JSON.stringify(data));
+      setFeedback(note, 'ok', '✓ Saved.', 'It will be here next time you open this lesson on this phone.');
+    } catch (e) {
+      setFeedback(note, 'info', '', 'This browser does not allow saving. Use Copy instead.');
+    }
+  }
+
+  function loadSaved() {
+    var data = null;
+    try { data = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { data = null; }
+    if (!data || byId('f1').value) return;
+    ['f1', 'f2', 'f3', 'f4'].forEach(function (id) { byId(id).value = data[id] || ''; });
+    byId('f5').checked = !!data.f5;
+    if (data.text) { byId('qOut').value = data.text; reveal('qResult'); fit(byId('qOut')); }
+    setFeedback(byId('qNote'), 'info', '', 'Welcome back. Here is the question you saved last time.');
+  }
+
+  function updateSummary() {
+    var a = byId('sumStart'), s = byId('sumScore');
+    if (a) a.textContent = (state.checkin ? 'At the start you said: “' + state.checkin + '”. ' : '') + 'Now you said: “' + state.feel + '”.';
+    if (s) s.textContent = state.answered ? 'Quick check: ' + state.score + ' of ' + state.answered + ' right on the first try.' : '';
+  }
+
+  function restart() {
+    app.innerHTML = pristine;
+    resetState();
+    show(0);
+  }
+
+  // Clicks
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    var go = b.getAttribute('data-go');
+    if (go) {
+      if (go === 'next') show(current + 1);
+      else if (go === 'restart') restart();
+      else show(parseInt(go, 10));
+      return;
+    }
+    if (b.hasAttribute('data-c')) { answer(b); return; }
+    if (b.classList.contains('pick')) {
+      if (!b.disabled) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      return;
+    }
+    if (b.id === 'checkAsk') checkAsk();
+    else if (b.id === 'buildQ') buildQ();
+    else if (b.id === 'copyQ') copyQ();
+    else if (b.id === 'saveQ') saveQ();
+  });
+
+  // Designer's notes live at #notes
+  function route(first) {
+    var isNotes = location.hash === '#notes';
+    notes.hidden = !isNotes;
+    app.hidden = isNotes;
+    if (first) return;
+    window.scrollTo(0, 0);
+    focusHeading(isNotes ? notes : app.querySelector('.screen:not([hidden])'));
+  }
+  document.addEventListener('input', function (e) {
+    if (e.target && e.target.id === 'qOut') fit(e.target);
+  });
+  window.addEventListener('hashchange', function () { route(false); });
+  route(true);
+})();
+</script>
+</body>
+</html>
